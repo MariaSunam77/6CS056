@@ -57,17 +57,34 @@ class StudentController extends Controller
             ->with('success', 'Student deleted successfully!');
     }
 
-    private function rules(?Student $student = null): array
-    {
-        return [
-            'name'          => 'required|string|max:255',
-            'email'         => [
-                'required', 'email', 'max:255',
-                Rule::unique('students')->ignore($student?->id),
-            ],
-            'phone'         => 'required|string|max:20',
-            'address'       => 'nullable|string|max:500',
-            'date_of_birth' => 'nullable|date',
-        ];
-    }
+    
+private function rules(?Student $student = null): array
+{
+    return [
+        'name' => 'required|string|max:255',
+
+        'email' => [
+            'required',
+            'email',
+            'max:255',
+            Rule::unique('students')->ignore($student?->id),
+        ],
+
+        // Allows 10–15 digits 
+        'phone' => [
+            'required',
+            'string',
+            'regex:/^\+?[0-9]{10,15}$/',
+        ],
+
+        'address' => 'nullable|string|max:500',
+
+        // Student must be at least 16 years old
+        'date_of_birth' => [
+            'required',
+            'date',
+            'before_or_equal:' . now()->subYears(16)->toDateString(),
+        ],
+    ];
+ }
 }

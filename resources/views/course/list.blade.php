@@ -1,6 +1,11 @@
+
 <x-layouts.app title="Courses">
+
     <h1>Courses</h1>
-    <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
+
+    <a href="{{ route('courses.create') }}" class="btn">
+        Create Course
+    </a>
 
     <table>
         <thead>
@@ -14,6 +19,7 @@
                 <th>Actions</th>
             </tr>
         </thead>
+
         <tbody>
             @forelse($courses as $course)
                 <tr>
@@ -22,13 +28,33 @@
                     <td>{{ $course->duration }} weeks</td>
                     <td>{{ number_format($course->fee, 2) }}</td>
                     <td>{{ $course->difficulty }}</td>
-                    <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
                     <td>
-                        <a href="{{ route('courses.show', $course) }}">View</a>
-                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
-                        <x-delete-form :action="route('courses.destroy', $course)" />
+                        {{ $course->is_active ? 'Yes' : 'No' }}
+                    </td>
+
+                    <td>
+                        @can('manage-course', $course)
+
+                            <a href="{{ route('courses.show', $course) }}">
+                                View
+                            </a>
+
+                            <a href="{{ route('courses.edit', $course) }}">
+                                Edit
+                            </a>
+
+                            <x-delete-form
+                                :action="route('courses.destroy', $course)"
+                            />
+
+                        @else
+
+                            View only
+
+                        @endcan
                     </td>
                 </tr>
+
             @empty
                 <tr>
                     <td colspan="7">No courses found.</td>
@@ -36,4 +62,5 @@
             @endforelse
         </tbody>
     </table>
+
 </x-layouts.app>
