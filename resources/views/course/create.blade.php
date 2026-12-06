@@ -4,6 +4,6 @@
         @csrf
         @include('course._form')
         <button type="submit" class="btn">Create Course</button>
-        <a href="{{ route('courses.index') }}">Cancel</a>
+        <a href="{{ route('courses.index') }}"  class="btn btn-secondary">Cancel</a>
     </form>
 </x-layouts.app>

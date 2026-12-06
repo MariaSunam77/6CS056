@@ -82,7 +82,7 @@
 
         <button type="submit" class="btn">Update Student</button>
 
-        <a href="{{ route('students.index') }}">Cancel</a>
+        <a href="{{ route('students.index') }}"  class="btn btn-secondary">Cancel</a>
     </form>
 
     <style>

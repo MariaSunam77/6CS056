@@ -10,8 +10,41 @@ class StudentController extends Controller
 {
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
+        return view('student.list');
+    }
+
+    public function data(Request $request)
+    {
+        $search = $request->input('search', '');
+        $page = max(1, (int) $request->input('page', 1));
+        $perPage = 10;
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', '%' . $search . '%')
+                    ->orWhere('email', 'like', '%' . $search . '%')
+                    ->orWhere('phone', 'like', '%' . $search . '%');
+            });
+        }
+
+        $totalStudents = (clone $query)->count();
+
+        $lastPage = max(1, (int) ceil($totalStudents / $perPage));
+
+        $page = min($page, $lastPage);
+
+        $students = $query
+            ->latest()
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
         ]);
     }
 
@@ -57,34 +90,31 @@ class StudentController extends Controller
             ->with('success', 'Student deleted successfully!');
     }
 
-    
-private function rules(?Student $student = null): array
-{
-    return [
-        'name' => 'required|string|max:255',
+    private function rules(?Student $student = null): array
+    {
+        return [
+            'name' => 'required|string|max:255',
 
-        'email' => [
-            'required',
-            'email',
-            'max:255',
-            Rule::unique('students')->ignore($student?->id),
-        ],
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('students')->ignore($student?->id),
+            ],
 
-        // Allows 10–15 digits 
-        'phone' => [
-            'required',
-            'string',
-            'regex:/^\+?[0-9]{10,15}$/',
-        ],
+            'phone' => [
+                'required',
+                'string',
+                'regex:/^\+?[0-9]{10,15}$/',
+            ],
 
-        'address' => 'nullable|string|max:500',
+            'address' => 'nullable|string|max:500',
 
-        // Student must be at least 16 years old
-        'date_of_birth' => [
-            'required',
-            'date',
-            'before_or_equal:' . now()->subYears(16)->toDateString(),
-        ],
-    ];
- }
+            'date_of_birth' => [
+                'required',
+                'date',
+                'before_or_equal:' . now()->subYears(16)->toDateString(),
+            ],
+        ];
+    }
 }

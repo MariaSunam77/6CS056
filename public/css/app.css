@@ -96,6 +96,132 @@ h1 {
     background-color: #bd5819;
 }
 
+/* ===== BUTTON STYLING ===== */
+
+.btn {
+    display: inline-block;
+    background-color: #d96b27;
+    color: white !important;
+    border: 1px solid #d96b27;
+    border-radius: 5px;
+    padding: 9px 18px;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: "Trebuchet MS", Tahoma, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #bd5819;
+    border-color: #bd5819;
+    text-decoration: none;
+}
+
+.btn:disabled {
+    background-color: #e8b18f;
+    border-color: #e8b18f;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Cancel and Back buttons */
+
+.btn-secondary {
+    background-color: white;
+    color: #555 !important;
+    border: 1px solid #ccc;
+}
+
+.btn-secondary:hover {
+    background-color: #f3f3f3;
+    border-color: #aaa;
+}
+
+/* Form buttons and pagination */
+
+.form-actions,
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.pagination-controls {
+    justify-content: center;
+    padding: 16px 0;
+}
+
+#student-page {
+    min-width: 80px;
+    text-align: center;
+    font-weight: bold;
+    color: #555;
+}
+
+/* ===== FOOTER FIX ===== */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    flex: 1 0 auto;
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 20px;
+    text-align: center;
+    background-color: white;
+    border-top: 1px solid #ddd;
+    color: #777;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .form-actions,
+    .pagination-controls {
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 8px 13px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
 /* Alert */
 .alert {
     padding: 12px 15px;

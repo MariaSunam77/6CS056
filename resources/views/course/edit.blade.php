@@ -5,6 +5,6 @@
         @method('PUT')
         @include('course._form')
         <button type="submit" class="btn">Update Course</button>
-        <a href="{{ route('courses.show', $course) }}">Cancel</a>
+        <a href="{{ route('courses.show', $course) }}"  class="btn btn-secondary">Cancel</a>
     </form>
 </x-layouts.app>
