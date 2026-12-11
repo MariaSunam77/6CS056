@@ -10,6 +10,6 @@
     <p><strong>Active:</strong> {{ $course->is_active ? 'Yes' : 'No' }}</p>
 
     <a href="{{ route('courses.edit', $course) }}">Edit Course</a>
-    <a href="{{ route('courses.index') }}">Back to Courses</a>
+    <a href="{{ route('courses.index') }}"  class="btn btn-secondary">Back to Courses</a>
 
 </x-layouts.app>
