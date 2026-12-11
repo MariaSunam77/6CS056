@@ -31,7 +31,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('courses.index'));
+        return redirect()->route('courses.index');
     }
 
     // Display registration page.
