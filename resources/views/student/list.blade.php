@@ -1,3 +1,4 @@
+
 <x-layouts.app title="Students">
 
     <h1>Students</h1>
@@ -124,12 +125,12 @@
                 return studentTableRows;
             }
 
-            data.students.forEach(student => {
+            data.students.forEach((student, index) => {
                 const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 
                 studentTableRows += `
                     <tr>
-                        <td>${escapeHTML(student.id)}</td>
+                        <td>${index + 1}</td>
                         <td>${escapeHTML(student.name)}</td>
                         <td>${escapeHTML(student.email)}</td>
                         <td>${escapeHTML(student.phone)}</td>

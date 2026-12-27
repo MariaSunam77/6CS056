@@ -16,23 +16,30 @@ class AuthController extends Controller
     }
 
     // Process login.
-    public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string',
+    
+    
+public function login(Request $request)
+{
+    $credentials = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required|string',
+    ]);
+
+    if (!Auth::attempt($credentials)) {
+        throw ValidationException::withMessages([
+            'email' => 'The email or password is incorrect.',
         ]);
-
-        if (!Auth::attempt($credentials)) {
-            throw ValidationException::withMessages([
-                'email' => 'The email or password is incorrect.',
-            ]);
-        }
-
-        $request->session()->regenerate();
-
-        return redirect()->route('courses.index');
     }
+
+    $request->session()->regenerate();
+
+    // Remove any previously saved redirect URL.
+    $request->session()->forget('url.intended');
+
+    // Always open the normal Courses webpage.
+    return redirect()->route('courses.index');
+}
+
 
     // Display registration page.
     public function showRegister()
